@@ -1,5 +1,10 @@
 ## Unreleased
 
+- Pin the shared Native Crypto backend to `c93e74611be77bccdce8610b3acfed00d9c1e423`,
+  whose new iOS NativeKeyEnclave keys survive the passcode being turned
+  off ("when unlocked" instead of "when passcode set"). Mnemonic encoding,
+  wordlists, seed derivation, buffer ownership and the public API remain
+  unchanged.
 - Pin the shared Native Crypto backend to `b5379db81dd60fc5efcf38393cd2d96e0afb90c4`,
   which keeps an existing device-unlocked NativeKeyEnclave key usable after the
   user removes the lock screen. Mnemonic encoding, wordlists, seed derivation,
