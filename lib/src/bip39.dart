@@ -169,7 +169,7 @@ abstract final class Bip39 {
 
   /// Mnemonic → raw entropy bytes (checksum verified).
   ///
-  /// Returns a copy; call [zeroizeBytes] when finished.
+  /// Returns a fresh caller-owned buffer; call [zeroizeBytes] when finished.
   static Uint8List mnemonicToEntropyBytes(
     String mnemonic, {
     Bip39EntropyOptions options = Bip39EntropyOptions.defaults,

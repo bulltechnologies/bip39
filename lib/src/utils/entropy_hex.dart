@@ -14,7 +14,8 @@ Uint8List decodeEntropyHex(String entropyHex) {
     throw Bip39InvalidEntropyException(invalidEntropyMessage);
   }
   try {
-    return Uint8List.fromList(HEX.decode(entropyHex));
+    final decoded = HEX.decode(entropyHex);
+    return decoded is Uint8List ? decoded : Uint8List.fromList(decoded);
   } on FormatException {
     throw Bip39InvalidEntropyException(invalidEntropyMessage);
   }

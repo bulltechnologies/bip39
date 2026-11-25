@@ -98,6 +98,23 @@ void main() {
     }
   });
 
+  test('entropy outputs stay independent at every allowed strength', () {
+    for (final length in [16, 20, 24, 28, 32]) {
+      final original = Uint8List.fromList(
+        List<int>.generate(length, (index) => index + 1),
+      );
+      final mnemonic = Bip39.entropyToMnemonic(HEX.encode(original));
+      final first = Bip39.mnemonicToEntropyBytes(mnemonic);
+      final second = Bip39.mnemonicToEntropyBytes(mnemonic);
+      expect(first, original);
+      expect(second, original);
+      zeroizeBytes(first);
+      expect(second, original);
+      zeroizeBytes(second);
+      zeroizeBytes(original);
+    }
+  });
+
   test('Japanese normalization and seed bytes remain unchanged', () {
     final vectors =
         jsonDecode(File('test/japanese_vectors.json').readAsStringSync())

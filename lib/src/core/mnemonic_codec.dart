@@ -88,12 +88,16 @@ final class MnemonicCodec {
 
     var buffer = 0;
     var bitsInBuffer = 0;
-    final wordParts = <String>[];
+    var wordCount = 0;
+    final wordParts = List<String>.filled(
+      (entropy.length * 8 + cs) ~/ Bip39Wordlist.bitsPerWord,
+      '',
+    );
 
     void emitIndex() {
       bitsInBuffer -= Bip39Wordlist.bitsPerWord;
       final index = (buffer >> bitsInBuffer) & _indexMask;
-      wordParts.add(wordlist.wordAt(index));
+      wordParts[wordCount++] = wordlist.wordAt(index);
     }
 
     for (final byte in entropy) {
@@ -134,20 +138,16 @@ final class MnemonicCodec {
 
   /// Mnemonic → raw entropy bytes (checksum verified).
   ///
-  /// Returns a copy; call [zeroizeBytes] when finished.
+  /// Returns a fresh caller-owned buffer; call [zeroizeBytes] when finished.
   Uint8List mnemonicToEntropyBytes(
     String mnemonic, {
     Bip39CodecOptions options = Bip39CodecOptions.defaults,
   }) {
-    final decoded = tryDecodeMnemonic(mnemonic, options: options);
+    final decoded = _parseMnemonic(mnemonic, options: options);
     switch (decoded) {
-      case MnemonicDecodeSuccess(:final entropyBytes):
-        try {
-          return Uint8List.fromList(entropyBytes);
-        } finally {
-          zeroizeBytes(entropyBytes);
-        }
-      case MnemonicDecodeFailure(:final reason, :final unknownWord):
+      case _MnemonicParseSuccess(:final entropyBytes):
+        return entropyBytes;
+      case _MnemonicParseFailure(:final reason, :final unknownWord):
         _throwParseFailure(reason, unknownWord: unknownWord);
     }
   }

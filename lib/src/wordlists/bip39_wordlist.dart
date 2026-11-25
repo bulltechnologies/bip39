@@ -19,14 +19,13 @@ final class Bip39Wordlist {
     final seen = <String>{};
     for (var i = 0; i < words.length; i++) {
       final word = words[i];
-      if (seen.contains(word)) {
+      if (!seen.add(word)) {
         throw ArgumentError.value(
           word,
           'words',
           'Duplicate word at index $i in ${language.fileName}',
         );
       }
-      seen.add(word);
     }
     return Bip39Wordlist._(language: language, words: List.unmodifiable(words));
   }

@@ -30,8 +30,8 @@ final RegExp _japaneseUnicodeWhitespace = RegExp(r'[\s\u3000]+');
 String bip39Normalize(String input) => unorm.nfkd(input);
 
 bool _isAscii(String input) {
-  for (final unit in input.codeUnits) {
-    if (unit > 0x7F) {
+  for (var index = 0; index < input.length; index++) {
+    if (input.codeUnitAt(index) > 0x7F) {
       return false;
     }
   }
