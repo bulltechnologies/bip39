@@ -213,8 +213,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "."
-      ref: d105b2736f7f35f8553dd939026b94a4ab34943e
-      resolved-ref: d105b2736f7f35f8553dd939026b94a4ab34943e
+      ref: "6cd180c176155aae02740073fac29a1371a69e92"
+      resolved-ref: "6cd180c176155aae02740073fac29a1371a69e92"
       url: "https://github.com/bulltechnologies/native_crypto.git"
     source: git
     version: "0.2.1"
