@@ -17,7 +17,7 @@ dependencies:
   native_crypto:
     git:
       url: https://github.com/bulltechnologies/native_crypto.git
-      ref: 6cd180c176155aae02740073fac29a1371a69e92
+      ref: 06d5e71c754d7217ebbc06ffe07249a49c586461
   unorm_dart: ^0.3.0
   hex: ^0.2.0
 
